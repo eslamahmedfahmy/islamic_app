@@ -1,6 +1,7 @@
 import 'dart:io';
+
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/components/container_voice.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/shared/dark_provider.dart';
@@ -9,8 +10,10 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:provider/provider.dart';
 
 class IslamicSongs extends StatefulWidget {
+  const IslamicSongs({super.key});
+
   @override
-  _AudioPageState createState() => _AudioPageState();
+  State<IslamicSongs> createState() => _AudioPageState();
 }
 
 // Firebase Storage اناشيد اسلامية يتم الحصول علي الصوت من
@@ -133,40 +136,41 @@ class _AudioPageState extends State<IslamicSongs> {
     player.onPlayerStateChanged.listen((state) {});
 
     player.onDurationChanged.listen((newDuration) {
-      try {
+      if (mounted) {
         setState(() {
-          this.duration = newDuration;
+          duration = newDuration;
         });
-      } catch (e) {}
+      }
     });
 
     player.onPositionChanged.listen((newPosition) {
-      try {
+      if (mounted) {
         setState(() {
-          this.position = newPosition;
+          position = newPosition;
         });
-      } catch (e) {}
+      }
     });
 
     player.onDurationChanged.listen((newDuration) {
-      try {
+      if (mounted) {
         setState(() {
           durationsList[songIndex] = newDuration;
         });
-      } catch (e) {}
+      }
     });
 
     player.onPositionChanged.listen((newPosition) {
-      try {
+      if (mounted) {
         setState(() {
-          progressList[songIndex] = newPosition.inMilliseconds /
+          progressList[songIndex] =
+              newPosition.inMilliseconds /
               durationsList[songIndex].inMilliseconds;
         });
-      } catch (e) {}
+      }
     });
   }
 
-// ................
+  // ................
   Future<void> _loadAudio() async {
     try {
       final FirebaseStorage storage = FirebaseStorage.instance;
@@ -175,13 +179,14 @@ class _AudioPageState extends State<IslamicSongs> {
         Directory appDocDir = await getApplicationDocumentsDirectory();
         File localFile = File('${appDocDir.path}/voice$i.mp3');
         if (await localFile.exists()) {
-          print('تم تحميل الملف $i من التخزين المحلي');
+          debugPrint('تم تحميل الملف $i من التخزين المحلي');
 
           setState(() {
             downloadUrls[i] = localFile.path;
           });
         } else {
-          print('Firebase Storage. يتم تحميل الملف $i من ');
+          debugPrint('Firebase Storage. يتم تحميل الملف $i من ');
+          if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
@@ -198,7 +203,7 @@ class _AudioPageState extends State<IslamicSongs> {
         }
       }
     } catch (e) {
-      print('حدث خطأ أثناء التحميل: $e');
+      debugPrint('حدث خطأ أثناء التحميل: $e');
     }
   }
 
@@ -258,23 +263,19 @@ class _AudioPageState extends State<IslamicSongs> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            icon: Icon(Icons.arrow_back, size: 35)),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+          icon: Icon(Icons.arrow_back, size: 35),
+        ),
         title: Text(
           'اناشيد اسلامية',
-          style: TextStyle(
-            color: KColorPurpleApp,
-            fontFamily: 'Cairo',
-          ),
+          style: TextStyle(color: kColorPurpleApp, fontFamily: 'Cairo'),
         ),
       ),
       body: Column(
         children: [
-          ContainerVoiceAndText(
-            text: audioName[songIndex],
-          ),
+          ContainerVoiceAndText(text: audioName[songIndex]),
           Expanded(
             flex: 1,
             child: ListView.builder(
@@ -282,13 +283,13 @@ class _AudioPageState extends State<IslamicSongs> {
               itemBuilder: (BuildContext context, int index) {
                 return Card(
                   color: themeProvider.isDarkModeEnabled
-                      ? KColorblue
+                      ? kColorblue
                       : Color(0xffEDEDED),
                   child: GestureDetector(
                     onTap: () => _playAudio(index),
                     child: ListTile(
                       title: Text(
-                        '${audioName[index]}',
+                        audioName[index],
                         style: const TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 18,
@@ -315,15 +316,13 @@ class _AudioPageState extends State<IslamicSongs> {
         children: [
           Stack(
             children: [
-              Container(
-                width: double.infinity,
-                height: 110.0,
-              ),
+              SizedBox(width: double.infinity, height: 110.0),
               Slider(
                 activeColor: themeProvider.isDarkModeEnabled
-                    ? KColorblue
-                    : KColor_page_songs_and_page_stories_and_quran_holy,
-                value: duration.inSeconds.toDouble() <
+                    ? kColorblue
+                    : kColor_page_songs_and_page_stories_and_quran_holy,
+                value:
+                    duration.inSeconds.toDouble() <
                         position.inSeconds.toDouble()
                     ? const Duration(seconds: 0).inSeconds.toDouble()
                     : position.inSeconds.toDouble(),
@@ -331,7 +330,7 @@ class _AudioPageState extends State<IslamicSongs> {
                 min: Duration.zero.inSeconds.toDouble(),
                 onChanged: (value) {
                   final position2 = Duration(seconds: value.toInt());
-                  // print(position2);
+                  // debugPrint(position2);
                   position = position2;
                   player.seek(position);
                   //player.resume();
@@ -343,12 +342,10 @@ class _AudioPageState extends State<IslamicSongs> {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     Text(formatTime(position.inSeconds)),
-                    const SizedBox(
-                      width: 200,
-                    ),
+                    const SizedBox(width: 200),
                     Text(
                       "${duration.inHours.toString().padLeft(2, '0')}:${duration.inMinutes.remainder(60).toString().padLeft(2, '0')}:${duration.inSeconds.remainder(60).toString().padLeft(2, '0')}",
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -398,7 +395,7 @@ class _AudioPageState extends State<IslamicSongs> {
                     ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ],
@@ -406,7 +403,7 @@ class _AudioPageState extends State<IslamicSongs> {
     );
   }
 
-  seekTo(int sec) {
+  void seekTo(int sec) {
     // دي خاصه ان لما اضغط علي زر تزويد او تنقيص يقلل وقت الصوت او يزود وقت الصوت
     player.seek(Duration(seconds: sec));
   }

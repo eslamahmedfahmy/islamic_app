@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:islam_app/components/menu/list_tile_menu_app_bar.dart';
 import 'package:islam_app/constant/color.dart';
-import 'package:islam_app/constant/urlApp.dart';
+import 'package:islam_app/constant/url_app.dart';
 import 'package:islam_app/notifications/local_notifications_service.dart';
 import 'package:islam_app/shared/dark_provider.dart';
 import 'package:provider/provider.dart';
@@ -12,14 +12,14 @@ import 'package:sizer/sizer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Menu extends StatefulWidget {
-  Menu({Key? key}) : super(key: key);
+  const Menu({super.key});
 
   @override
   State<Menu> createState() => _MenuState();
 }
 
 class _MenuState extends State<Menu> {
-// الي بيتعرض في الجمب في الصفحه الرئيسيه menu دي صفحه
+  // الي بيتعرض في الجمب في الصفحه الرئيسيه menu دي صفحه
   Divider divider = Divider(color: Colors.black12);
 
   SizedBox sizedBox = SizedBox(height: 5);
@@ -46,7 +46,7 @@ class _MenuState extends State<Menu> {
   bool notifications = false;
   bool isDarkThem = false;
 
-  getDataPrefs() async {
+  Future<void> getDataPrefs() async {
     SharedPreferences sp = await SharedPreferences.getInstance();
 
     setState(() {
@@ -55,40 +55,44 @@ class _MenuState extends State<Menu> {
     });
   }
 
-// menu الجزء الي تحت ده خاص بفتح الروابط في صفحه
-// دي بتفتح الموقع الخاص بيا علي جوجل
-  Future<void> Website() async {
-    if (!await launchUrl(urlWebsiteDeveloper,
-        mode: LaunchMode.externalApplication)) {
+  // menu الجزء الي تحت ده خاص بفتح الروابط في صفحه
+  // دي بتفتح الموقع الخاص بيا علي جوجل
+  Future<void> website() async {
+    if (!await launchUrl(
+      urlWebsiteDeveloper,
+      mode: LaunchMode.externalApplication,
+    )) {
       throw 'Could not launch $urlWebsiteDeveloper';
     }
   }
 
-//  دي بتفتح الصفحه الفيس بوك
-  Future<void> Facebook() async {
+  //  دي بتفتح الصفحه الفيس بوك
+  Future<void> facebook() async {
     if (!await launchUrl(urlFacebook, mode: LaunchMode.externalApplication)) {
       throw 'Could not launch $urlFacebook';
     }
   }
 
-// دي خاصه بالتقيم التطبيق
-  Future<void> Assess() async {
-    if (!await launchUrl(urlWebsiteDeveloper,
-        mode: LaunchMode.externalApplication)) {
+  // دي خاصه بالتقيم التطبيق
+  Future<void> assess() async {
+    if (!await launchUrl(
+      urlWebsiteDeveloper,
+      mode: LaunchMode.externalApplication,
+    )) {
       throw 'Could not launch $urlWebsiteDeveloper';
     }
   }
 
   // دي خاصه بشريط التنقل الي بيكون موجود في الهاتف تحت خالص الي هيا الازرار التنقل
-// بيستخدم علشان يشوف حاله التطبيق ايه مظلم ام نهار
-  ValueNotifier<Brightness> _brightness = ValueNotifier(Brightness.light);
-// الوضع النهار
+  // بيستخدم علشان يشوف حاله التطبيق ايه مظلم ام نهار
+  final ValueNotifier<Brightness> _brightness = ValueNotifier(Brightness.light);
+  // الوضع النهار
   static const SystemUiOverlayStyle dayOverlayStyle = SystemUiOverlayStyle(
     systemNavigationBarDividerColor: Color(0xfff7f7f7),
     systemNavigationBarColor: Color(0xfff7f7f7),
     systemNavigationBarIconBrightness: Brightness.dark,
   );
-//  الوضع الليلي
+  //  الوضع الليلي
   static const SystemUiOverlayStyle nightOverlayStyle = SystemUiOverlayStyle(
     systemNavigationBarDividerColor: Color(0xff081D57),
     systemNavigationBarColor: Color(0xff081D57),
@@ -100,14 +104,14 @@ class _MenuState extends State<Menu> {
     _brightness.dispose();
     super.dispose();
   }
-// ......................
+  // ......................
 
   List<String> messages = [
     'Message 1',
     'Message 2',
     'Message 3',
     'Message 4',
-    'Message 5'
+    'Message 5',
   ];
 
   @override
@@ -117,14 +121,11 @@ class _MenuState extends State<Menu> {
     return Scaffold(
       // backgroundColor: Colors.white,
       appBar: AppBar(
-        // backgroundColor: KColorWhite,
+        // backgroundColor: kColorWhite,
         elevation: 0,
         title: Text(
           'القائمة',
-          style: TextStyle(
-            color: KColorPurpleApp,
-            fontFamily: 'Cairo',
-          ),
+          style: TextStyle(color: kColorPurpleApp, fontFamily: 'Cairo'),
         ),
         leading: IconButton(
           onPressed: () {
@@ -133,7 +134,7 @@ class _MenuState extends State<Menu> {
           icon: Icon(
             Icons.arrow_back,
             size: 35,
-            // color: KColorBlack,
+            // color: kColorBlack,
           ),
         ),
       ),
@@ -144,20 +145,19 @@ class _MenuState extends State<Menu> {
             children: [
               ListTileMenuAppBar(
                 onTap: () {
-                  Assess();
+                  assess();
                 },
                 title: 'تقييم التطبيق ',
                 rightIcon: Icons.auto_awesome,
                 subtitle: Text('قم بدعم التطبيق وتقييمه ب 5 نجوم'),
                 leftIcon: Icon(
                   Icons.arrow_forward_ios_sharp,
-                  color: KColorAmber,
+                  color: kColorAmber,
                   size: 20,
                 ),
               ),
               SizedBox(height: 10),
               divider, // color black12
-
               // .....................
               ListTileMenuAppBar(
                 // onTap: () {},
@@ -175,17 +175,14 @@ class _MenuState extends State<Menu> {
                       sp.setBool('notifications', notifications);
                     });
                     if (notifications = val) {
-                      notificationsServices.sendNotification(
-                        '',
-                        '',
-                      );
-                      print('تم تشغيل الاشعارات');
+                      notificationsServices.sendNotification('', '');
+                      debugPrint('تم تشغيل الاشعارات');
                     } else {
                       notificationsServices.stoptNotifications();
-                      print('تم الايقاف');
+                      debugPrint('تم الايقاف');
                     }
                   },
-                  activeColor: KColorPurpleApp,
+                  activeThumbColor: kColorPurpleApp,
                 ),
               ),
               divider, // color black12
@@ -195,42 +192,47 @@ class _MenuState extends State<Menu> {
                   setState(() {
                     themeProvider.toggleTheme();
                     isDarkThem = !isDarkThem;
-                    SharedPreferences.getInstance()
-                        .then((sp) => sp.setBool('isDarkThem', isDarkThem));
+                    SharedPreferences.getInstance().then(
+                      (sp) => sp.setBool('isDarkThem', isDarkThem),
+                    );
                     // خاص زر التنقل بتع الهاتف تغير اللون بتاعه حسب حاله التطبيق
                     SystemChrome.setSystemUIOverlayStyle(
-                        themeProvider.isDarkModeEnabled
-                            ? nightOverlayStyle
-                            : dayOverlayStyle);
+                      themeProvider.isDarkModeEnabled
+                          ? nightOverlayStyle
+                          : dayOverlayStyle,
+                    );
                   });
                 },
                 title: 'الوضع الليلي',
                 rightIcon: Icons.dark_mode_outlined,
-                subtitle: Text(themeProvider.isDarkModeEnabled
-                    ? 'الوضع المظلم مفعل قم بالضغط لإيقاف التشغيل'
-                    : 'قم بالضغط لتفعيل الوضع المظلم'),
+                subtitle: Text(
+                  themeProvider.isDarkModeEnabled
+                      ? 'الوضع المظلم مفعل قم بالضغط لإيقاف التشغيل'
+                      : 'قم بالضغط لتفعيل الوضع المظلم',
+                ),
               ),
               divider, // color black12
-              Container(
-                // color: Color(0xffF3EBF8),
-                child: ListTileMenuAppBar(
-                  onTap: () async {
-                    final urlApp =
-                        'https://mahmoud29hany.blogspot.com/2022/11/app-islam.html';
-                    await Share.share(
-                        'تحميل تطبيق الإسلام - المصحف كامل , أدعية وأذكار ومواقيت صلاة  شاركنا الثواب , واجعله صدقه جاريه لك. \n ${urlApp}');
-                  },
-                  title: 'مشاركة التطبيق',
-                  rightIcon: Icons.share_outlined,
-                  subtitle: Text(
-                    'شارك التطبيق مع أصدقائك حتي تكون صدقة جارية لك',
-                    style: TextStyle(fontSize: 13),
-                  ),
-                  leftIcon: Icon(
-                    Icons.arrow_forward_ios_sharp,
-                    color: KColorAmber,
-                    size: 20,
-                  ),
+              ListTileMenuAppBar(
+                onTap: () async {
+                  final urlApp =
+                      'https://mahmoud29hany.blogspot.com/2022/11/app-islam.html';
+                  await SharePlus.instance.share(
+                    ShareParams(
+                      text:
+                          'تحميل تطبيق الإسلام - المصحف كامل , أدعية وأذكار ومواقيت صلاة  شاركنا الثواب , واجعله صدقه جاريه لك. \n $urlApp',
+                    ),
+                  );
+                },
+                title: 'مشاركة التطبيق',
+                rightIcon: Icons.share_outlined,
+                subtitle: Text(
+                  'شارك التطبيق مع أصدقائك حتي تكون صدقة جارية لك',
+                  style: TextStyle(fontSize: 13),
+                ),
+                leftIcon: Icon(
+                  Icons.arrow_forward_ios_sharp,
+                  color: kColorAmber,
+                  size: 20,
                 ),
               ),
               SizedBox(height: 20),
@@ -241,7 +243,7 @@ class _MenuState extends State<Menu> {
                   Text(
                     'معلومات عن التطبيق',
                     style: TextStyle(
-                      color: KColorPurpleApp,
+                      color: kColorPurpleApp,
                       fontFamily: 'Cairo',
                       fontSize: 19,
                       fontWeight: FontWeight.w700,
@@ -259,7 +261,7 @@ class _MenuState extends State<Menu> {
                         Text(
                           'عن التطبيق :',
                           style: TextStyle(
-                            color: KColorAmber,
+                            color: kColorAmber,
                             fontFamily: 'Cairo',
                             fontSize: 19,
                             fontWeight: FontWeight.w600,
@@ -285,7 +287,7 @@ class _MenuState extends State<Menu> {
                         Text(
                           'عن المطور :',
                           style: TextStyle(
-                            color: KColorAmber,
+                            color: kColorAmber,
                             fontFamily: 'Cairo',
                             fontSize: 19,
                             fontWeight: FontWeight.w600,
@@ -295,7 +297,7 @@ class _MenuState extends State<Menu> {
                     ),
                     Row(
                       children: [
-                        Container(
+                        SizedBox(
                           width: 300,
                           height: 30,
                           child: Text(
@@ -325,20 +327,20 @@ class _MenuState extends State<Menu> {
               ),
               ListTile(
                 onTap: () {
-                  Website();
+                  website();
                 },
                 title: Text(
                   'موقع المطور',
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
                 leading: Icon(
                   Icons.language_outlined,
-                  color: KColorAmber,
+                  color: kColorAmber,
                   size: 35,
                 ),
                 trailing: Icon(
                   Icons.arrow_forward_ios_sharp,
-                  color: KColorAmber,
+                  color: kColorAmber,
                   size: 20,
                 ),
               ),
@@ -346,20 +348,20 @@ class _MenuState extends State<Menu> {
               sizedBox, // height 5
               ListTile(
                 onTap: () {
-                  Facebook();
+                  facebook();
                 },
                 title: Text(
                   'فيس بوك',
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
                 leading: Icon(
                   Icons.facebook_outlined,
-                  color: KColorAmber,
+                  color: kColorAmber,
                   size: 35,
                 ),
                 trailing: Icon(
                   Icons.arrow_forward_ios_sharp,
-                  color: KColorAmber,
+                  color: kColorAmber,
                   size: 20,
                 ),
               ),
@@ -370,9 +372,7 @@ class _MenuState extends State<Menu> {
                 children: [
                   Text(
                     'All rights reserved © 2022',
-                    style: TextStyle(
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(fontSize: 13),
                   ),
                 ],
               ),
@@ -382,10 +382,7 @@ class _MenuState extends State<Menu> {
                 children: [
                   Text(
                     'Mahmoud Hany',
-                    style: TextStyle(
-                      color: KColorAmber,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: kColorAmber, fontSize: 13),
                   ),
                 ],
               ),
@@ -403,20 +400,23 @@ class SlideTransitionMenu extends PageRouteBuilder {
   final Widget page;
 
   SlideTransitionMenu(this.page)
-      : super(
-          pageBuilder: (context, animation, anotherAnimation) => page,
-          transitionDuration: Duration(milliseconds: 300),
-          reverseTransitionDuration: Duration(milliseconds: 250),
-          transitionsBuilder: (context, animation, anotherAnimation, child) {
-            animation = CurvedAnimation(
-                curve: Curves.fastLinearToSlowEaseIn,
-                parent: animation,
-                reverseCurve: Curves.fastOutSlowIn);
-            return SlideTransition(
-              position: Tween(begin: Offset(1.0, 0.0), end: Offset(0.0, 0.0))
-                  .animate(animation),
-              child: page,
-            );
-          },
-        );
+    : super(
+        pageBuilder: (context, animation, anotherAnimation) => page,
+        transitionDuration: Duration(milliseconds: 300),
+        reverseTransitionDuration: Duration(milliseconds: 250),
+        transitionsBuilder: (context, animation, anotherAnimation, child) {
+          animation = CurvedAnimation(
+            curve: Curves.fastLinearToSlowEaseIn,
+            parent: animation,
+            reverseCurve: Curves.fastOutSlowIn,
+          );
+          return SlideTransition(
+            position: Tween(
+              begin: Offset(1.0, 0.0),
+              end: Offset(0.0, 0.0),
+            ).animate(animation),
+            child: page,
+          );
+        },
+      );
 }

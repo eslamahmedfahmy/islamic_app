@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/shared/dark_provider.dart';
 import 'package:provider/provider.dart';
@@ -15,18 +15,21 @@ class RemembranceComponentTest extends StatelessWidget {
     this.text3,
   });
 
-  Color colorNumber = Color(0xffF7F7F7);
+  final Color colorNumber = Color(0xffF7F7F7);
 
-  String? textNumber;
-  String? repeatNumber;
-  VoidCallback? copy;
-  VoidCallback? share;
-  String? text2;
-  String? text3;
+  final String? textNumber;
+  final String? repeatNumber;
+  final VoidCallback? copy;
+  final VoidCallback? share;
+  final String? text2;
+  final String? text3;
 
-  TextStyle textStyleFont =
-      TextStyle(fontFamily: 'Quran', fontSize: 20, fontWeight: FontWeight.w600);
-  Color colorDivider = Color(0xffF5F5F5);
+  final TextStyle textStyleFont = TextStyle(
+    fontFamily: 'Quran',
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+  );
+  final Color colorDivider = Color(0xffF5F5F5);
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +44,7 @@ class RemembranceComponentTest extends StatelessWidget {
         ),
       ),
       elevation: 2,
-      // color: KColorWhite,
+      // color: kColorWhite,
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Column(
@@ -65,6 +68,12 @@ class RemembranceComponentTest extends StatelessWidget {
                       height: 50,
                       width: 190,
                       child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(25)),
+                          color: themeProvider.isDarkModeEnabled
+                              ? kColorblue
+                              : colorDivider,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -74,18 +83,12 @@ class RemembranceComponentTest extends StatelessWidget {
                             ),
                             Text(
                               repeatNumber!,
-                              style:
-                                  TextStyle(fontSize: 22, color: KColorAmber),
-                            )
+                              style: TextStyle(
+                                fontSize: 22,
+                                color: kColorAmber,
+                              ),
+                            ),
                           ],
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(25),
-                          ),
-                          color: themeProvider.isDarkModeEnabled
-                              ? KColorblue
-                              : colorDivider,
                         ),
                       ),
                     ),
@@ -94,38 +97,28 @@ class RemembranceComponentTest extends StatelessWidget {
                 SizedBox(width: 16),
                 IconButton(
                   onPressed: copy,
-                  icon: Icon(
-                    Icons.content_copy,
-                    size: 30,
-                  ),
-                  color: KColorAmber,
+                  icon: Icon(Icons.content_copy, size: 30),
+                  color: kColorAmber,
                 ),
                 SizedBox(width: 25),
                 IconButton(
                   onPressed: share,
-                  icon: Icon(
-                    Icons.share,
-                    size: 30,
-                  ),
-                  color: KColorAmber,
+                  icon: Icon(Icons.share, size: 30),
+                  color: kColorAmber,
                 ),
               ],
             ),
-            Text(
-              text2!,
-              style: textStyleFont,
-            ),
+            Text(text2!, style: textStyleFont),
             SizedBox(height: 10),
             Divider(
-              color:
-                  themeProvider.isDarkModeEnabled ? KColorblue : colorDivider,
+              color: themeProvider.isDarkModeEnabled
+                  ? kColorblue
+                  : colorDivider,
               thickness: 3,
               // indent: 60,
               // endIndent: 60,
             ),
-            Text(
-              text3!,
-            ),
+            Text(text3!),
           ],
         ),
       ),

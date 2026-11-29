@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,10 +8,10 @@ import '../../shared/dark_provider.dart';
 class SurahScreen extends StatefulWidget {
   final int surahNumber;
 
-  SurahScreen({Key? key, required this.surahNumber}) : super(key: key);
-// دي صفحه عرض الايات ان لما اضغط علي اسم السوره يفتح ليا الصفحه دي
+  const SurahScreen({super.key, required this.surahNumber});
+  // دي صفحه عرض الايات ان لما اضغط علي اسم السوره يفتح ليا الصفحه دي
   @override
-  _SurahScreenState createState() => _SurahScreenState();
+  State<SurahScreen> createState() => _SurahScreenState();
 }
 
 class _SurahScreenState extends State<SurahScreen> {
@@ -25,16 +25,21 @@ class _SurahScreenState extends State<SurahScreen> {
     super.initState();
     _loadSavedVerses();
     scrollController = ScrollController();
-    isVerseSavedList =
-        List<bool>.filled(quran.getVerseCount(widget.surahNumber), false);
-    isVerseDeletedList =
-        List<bool>.filled(quran.getVerseCount(widget.surahNumber), false);
+    isVerseSavedList = List<bool>.filled(
+      quran.getVerseCount(widget.surahNumber),
+      false,
+    );
+    isVerseDeletedList = List<bool>.filled(
+      quran.getVerseCount(widget.surahNumber),
+      false,
+    );
   }
 
   Future<void> _loadSavedVerses() async {
     _prefs = await SharedPreferences.getInstance();
-    final savedVerses =
-        _prefs.getStringList('savedVerses_${widget.surahNumber}');
+    final savedVerses = _prefs.getStringList(
+      'savedVerses_${widget.surahNumber}',
+    );
     if (savedVerses != null) {
       setState(() {
         isVerseSavedList = savedVerses.map((e) => e == 'true').toList();
@@ -45,41 +50,51 @@ class _SurahScreenState extends State<SurahScreen> {
   Future<void> _saveVerse(int verseIndex) async {
     final savedVerses =
         _prefs.getStringList('savedVerses_${widget.surahNumber}') ??
-            List.filled(quran.getVerseCount(widget.surahNumber), 'false');
+        List.filled(quran.getVerseCount(widget.surahNumber), 'false');
     savedVerses[verseIndex] = 'true';
     await _prefs.setStringList(
-        'savedVerses_${widget.surahNumber}', savedVerses);
+      'savedVerses_${widget.surahNumber}',
+      savedVerses,
+    );
   }
 
   Future<void> _deleteVerse(int verseIndex) async {
     final savedVerses =
         _prefs.getStringList('savedVerses_${widget.surahNumber}') ??
-            List.filled(quran.getVerseCount(widget.surahNumber), 'false');
+        List.filled(quran.getVerseCount(widget.surahNumber), 'false');
     savedVerses[verseIndex] = 'false';
     await _prefs.setStringList(
-        'savedVerses_${widget.surahNumber}', savedVerses);
+      'savedVerses_${widget.surahNumber}',
+      savedVerses,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
 
-    return WillPopScope(
-      onWillPop: () async {
-        await _prefs.setStringList('savedVerses_${widget.surahNumber}',
-            isVerseSavedList.map((e) => e.toString()).toList());
-        return true;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final navigator = Navigator.of(context);
+        await _prefs.setStringList(
+          'savedVerses_${widget.surahNumber}',
+          isVerseSavedList.map((e) => e.toString()).toList(),
+        );
+        navigator.pop();
       },
       child: Scaffold(
         appBar: AppBar(
           title: Text(
             quran.getSurahNameArabic(widget.surahNumber),
             style: TextStyle(
-                fontSize: 25,
-                fontFamily: 'Quran',
-                color: themeProvider.isDarkModeEnabled
-                    ? Colors.white
-                    : Colors.black),
+              fontSize: 25,
+              fontFamily: 'Quran',
+              color: themeProvider.isDarkModeEnabled
+                  ? Colors.white
+                  : Colors.black,
+            ),
           ),
         ),
         body: ListView.builder(
@@ -113,8 +128,8 @@ class _SurahScreenState extends State<SurahScreen> {
                                 fontFamily: 'Quran',
                                 backgroundColor: isVerseSavedList[index]
                                     ? (themeProvider.isDarkModeEnabled
-                                        ? Colors.white24
-                                        : Colors.black12)
+                                          ? Colors.white24
+                                          : Colors.black12)
                                     : null,
                                 color: themeProvider.isDarkModeEnabled
                                     ? Colors.white
@@ -124,11 +139,12 @@ class _SurahScreenState extends State<SurahScreen> {
                             TextSpan(
                               text: '\uFD3F${index + 1}\uFD3E',
                               style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.bold,
-                                  color: themeProvider.isDarkModeEnabled
-                                      ? Colors.white
-                                      : Colors.black),
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                                color: themeProvider.isDarkModeEnabled
+                                    ? Colors.white
+                                    : Colors.black,
+                              ),
                             ),
                           ],
                         ),

@@ -1,14 +1,18 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/widget/home_widget/hijri_date.dart';
 
 class ArabicDateTime extends StatefulWidget {
+  const ArabicDateTime({super.key});
+
   @override
-  _ArabicDateTimeState createState() => _ArabicDateTimeState();
+  State<ArabicDateTime> createState() => _ArabicDateTimeState();
 }
-// 
+
+//
 //  الصفحه دي مسؤوله علي عرض التاريخ الهجري والتاريخ الميلادي والوقت واليوم
 class _ArabicDateTimeState extends State<ArabicDateTime> {
   late Timer _timer;
@@ -58,14 +62,13 @@ class _ArabicDateTimeState extends State<ArabicDateTime> {
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-            colors: Theme.of(context).brightness == Brightness.light
-                ? [KColorPurpleApp, KColorAmber]
-                : [KColorSabha, KColorDarkApp],
-            begin: Alignment.bottomRight,
-            end: Alignment.topLeft),
-        borderRadius: BorderRadius.all(
-          Radius.circular(25),
+          colors: Theme.of(context).brightness == Brightness.light
+              ? [kColorPurpleApp, kColorAmber]
+              : [kColorSabha, kColorDarkApp],
+          begin: Alignment.bottomRight,
+          end: Alignment.topLeft,
         ),
+        borderRadius: BorderRadius.all(Radius.circular(25)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -74,7 +77,7 @@ class _ArabicDateTimeState extends State<ArabicDateTime> {
           children: [
             // اليوم
             Text(
-              '$_currentDay',
+              _currentDay,
               style: TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.bold,
@@ -93,11 +96,7 @@ class _ArabicDateTimeState extends State<ArabicDateTime> {
             // التاريخ الهجري
             Padding(
               padding: const EdgeInsets.only(right: 6),
-              child: Row(
-                children: [
-                  HijriDate(),
-                ],
-              ),
+              child: Row(children: [HijriDate()]),
             ),
             // التاريخ
             Padding(

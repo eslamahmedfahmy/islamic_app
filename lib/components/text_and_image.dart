@@ -1,34 +1,15 @@
 // ignore_for_file: must_be_immutable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 
 class TextAndImage extends StatelessWidget {
-  TextAndImage({
-    Key? key,
-    this.image,
-    this.text,
-    this.colorText,
-    this.onTap,
-  }) : super(key: key);
+  TextAndImage({super.key, this.image, this.text, this.colorText, this.onTap});
 
   String? image;
   String? text;
   Color? colorText;
   VoidCallback? onTap;
-
-
-
-
-
-
-
-
-
-
-
-
-  
 
   @override
   Widget build(BuildContext context) {
@@ -38,15 +19,13 @@ class TextAndImage extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       child: InkWell(
-        splashColor: KColorBlackBlack26,
+        splashColor: kColorBlackBlack26,
         onTap: onTap,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Ink.image(
-              image: AssetImage(
-                image!,
-              ),
+              image: AssetImage(image!),
               height: 125,
               width: 125,
               fit: BoxFit.cover,

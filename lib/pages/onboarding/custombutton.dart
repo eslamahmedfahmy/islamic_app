@@ -1,18 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/pages/home/bottom_navigation_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sizer/sizer.dart';
 
 class CustomButtonOnBoarding extends StatefulWidget {
-  CustomButtonOnBoarding({super.key});
+  const CustomButtonOnBoarding({super.key});
 
   @override
   State<CustomButtonOnBoarding> createState() => _CustomButtonOnBoardingState();
 }
 
 class _CustomButtonOnBoardingState extends State<CustomButtonOnBoarding> {
-//  ده الزر الي موجود في صفحه البدايه الي لما اضغط عليه يفتح ليا الشاشه الرائسيه
+  //  ده الزر الي موجود في صفحه البدايه الي لما اضغط عليه يفتح ليا الشاشه الرائسيه
 
   @override
   Widget build(BuildContext context) {
@@ -25,21 +25,20 @@ class _CustomButtonOnBoardingState extends State<CustomButtonOnBoarding> {
           //  ده الجزاء الخاص ان التطبيق يعرض شاشه البدايه مره واحده
           //  ولما اضغط علي التالي يعرض الصفحه الي متحداده
           final prefs = await SharedPreferences.getInstance();
-          prefs.setBool('showHome', true);
+          await prefs.setBool('showHome', true);
+          if (!context.mounted) return;
           Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                  builder: (BuildContext context) =>
-                      bottomNavigationBarPage()));
+            context,
+            MaterialPageRoute(
+              builder: (BuildContext context) => BottomNavigationBarPage(),
+            ),
+          );
 
           // .........................
         },
-        child: Text(
-          'التالي',
-          style: TextStyle(),
-        ),
-        textColor: KColorWhite,
-        color: KColorDarkGreen,
+        textColor: kColorWhite,
+        color: kColorDarkGreen,
+        child: Text('التالي', style: TextStyle()),
       ),
     );
   }

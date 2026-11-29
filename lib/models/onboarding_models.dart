@@ -5,5 +5,5 @@ class OnboardingModel {
   final String? body;
   final String? imageCompile;
 
-  OnboardingModel({this.title, this.image, this.body,this.imageCompile});
+  OnboardingModel({this.title, this.image, this.body, this.imageCompile});
 }

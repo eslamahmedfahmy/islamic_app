@@ -1,5 +1,5 @@
 name: islam_app
-description: A new Flutter project.
+description: "Islamic app in Arabic: Quran, daily adhkar, duas, Sabha and audio, built with Flutter."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.5 <4.0.0'
+  sdk: ^3.14.0
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -34,35 +34,37 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.2
-  audioplayers: ^1.1.1 # خاص باضافه الصوت داخل التطبيق
+  cupertino_icons: ^2.0.0
+  audioplayers: ^6.8.1 # خاص باضافه الصوت داخل التطبيق
   shared_preferences: ^2.0.15  #  المكتبه دي خاصه بحفظ الداتا طول ما التطبيق موجود علي الهاتف
-  firebase_core: ^2.1.1   # firebase المكتبه دي خاصه بربط التطبيق مع
-  firebase_remote_config: ^3.0.4  # مع الهاتف هيا الي بتعمل اتشك علي الاصدار الحالي هو نفس الاصدار الموجود علي جهاز المستخدم وعلي اساس كده بينفذ شئ انت كتبه firebase المكتبه دي خاصه ب ربط
-  package_info_plus: ^3.0.1
+  firebase_core: ^5.2.0   # firebase المكتبه دي خاصه بربط التطبيق مع
+  firebase_remote_config: ^7.1.0  # مع الهاتف هيا الي بتعمل اتشك علي الاصدار الحالي هو نفس الاصدار الموجود علي جهاز المستخدم وعلي اساس كده بينفذ شئ انت كتبه firebase المكتبه دي خاصه ب ربط
+  package_info_plus: ^10.2.2
   url_launcher: ^6.1.6  #  المكتبه دي خاصه ان اقدر اضغط علي زر فيفتح رابط محداد
-  connectivity_plus: ^3.0.2 # يتحقق من حالة الاتصال بالإنترنت في الوقت الحالي،
-  clipboard: ^0.1.3 # تتيح للمستخدمين نسخ ولصق
-  share_plus: ^6.3.0  #  المكتبه دي خاصه بعمل شير لي اي شئ تحداده
-  get: ^4.6.5 # state management
-  flutter_local_notifications: ^12.0.4   #  المكتبه دي خاصه باضافه اشعارات داخل التطبيق
-  sizer: ^2.0.15 # ده خاص ب تنسيق حجم التطبيق مع كل الشاشات
+  connectivity_plus: ^7.3.2 # يتحقق من حالة الاتصال بالإنترنت في الوقت الحالي،
+  clipboard: ^3.0.14 # تتيح للمستخدمين نسخ ولصق
+  share_plus: ^13.3.1  #  المكتبه دي خاصه بعمل شير لي اي شئ تحداده
+  flutter_local_notifications: ^23.0.4   #  المكتبه دي خاصه باضافه اشعارات داخل التطبيق
+  sizer: ^3.1.3 # ده خاص ب تنسيق حجم التطبيق مع كل الشاشات
   webview_flutter: ^4.0.1
   hijri: ^3.0.0 # لاضافه التاريخ والساعه واليوم
-  intl: ^0.18.0 # لاضافه التاريخ والساعه واليوم
+  intl: ^0.20.3 # لاضافه التاريخ والساعه واليوم
   timer_builder: ^2.0.0 # تحديث التاريخ
   provider: ^6.0.1 # state management
-  firebase_storage: ^11.1.0   # رفع ملفات علي فاير بيز
+  firebase_storage: ^14.1.0   # رفع ملفات علي فاير بيز
   flutter_cache_manager: ^3.3.0 # مفيدة في تخزين وإدارة ملفات الوسائط المختلفة التي يتم تنزيلها من الإنترنت على تطبيق فلاتر توفره المكتبة بأنه يحفظ الصور والملفات الأخرى بشكل مؤقت على جهاز المستخدم لزيادة سرعة التحميل وتوفير البيانات للمستخدم
   quran: ^1.2.2 # اضافه القران الكريم داخل التطبيق
+  material_ui: ^1.11.1
+  cupertino_ui: ^1.1.7
 
 
+  flutter_localizations:
+    sdk: flutter
+  path_provider: ^2.1.6
 dev_dependencies:
   flutter_test:
     sdk: flutter
     #  شاشة البداية
-  flutter_localizations:
-    sdk: flutter
   flutter_native_splash: ^2.2.14
 flutter_native_splash:
   color: "#ffffff"

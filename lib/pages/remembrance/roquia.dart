@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/components/card_roquia_quran.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/data/list/lsit_remembrances.dart/roquia/public_archiving.dart';
@@ -19,8 +18,11 @@ class Roquia extends StatefulWidget {
 
 // الرقيه الشرعيه
 class _RoquiaState extends State<Roquia> {
-  TextStyle textStyleFont =
-      TextStyle(fontFamily: 'Cairo', fontSize: 18, fontWeight: FontWeight.w600);
+  TextStyle textStyleFont = TextStyle(
+    fontFamily: 'Cairo',
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -31,18 +33,20 @@ class _RoquiaState extends State<Roquia> {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              icon: const Icon(Icons.arrow_back, size: 30)),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            icon: const Icon(Icons.arrow_back, size: 30),
+          ),
           flexibleSpace: Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                  colors: Theme.of(context).brightness == Brightness.light
-                      ? [KColorGreen, KColorRed]
-                      : [KColorBlackIcon, KColorDarkApp],
-                  begin: Alignment.bottomRight,
-                  end: Alignment.topLeft),
+                colors: Theme.of(context).brightness == Brightness.light
+                    ? [kColorGreen, kColorRed]
+                    : [kColorBlackIcon, kColorDarkApp],
+                begin: Alignment.bottomRight,
+                end: Alignment.topLeft,
+              ),
             ),
           ),
           title: const Text('الرقية الشرعية'),
@@ -65,20 +69,24 @@ class _RoquiaState extends State<Roquia> {
                     children: [
                       // صفحه الرقية الشرعية صوت
                       ElevatedButton(
-                        onPressed: () => Get.to(VoiceRoquia()),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => VoiceRoquia()),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white12,
+                          minimumSize: Size(
+                            double.infinity,
+                            65,
+                          ), // الحجم الأدنى للزر
+                        ),
                         child: Text(
                           'قم بالضغط هنا للاستماع لي الرقية الشرعية صوت',
                           style: TextStyle(
                             color: themeProvider.isDarkModeEnabled
-                                ? KColorWhite
+                                ? kColorWhite
                                 : Colors.black,
                             fontSize: 17,
                           ),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          primary: Colors.white12,
-                          minimumSize:
-                              Size(double.infinity, 65), // الحجم الأدنى للزر
                         ),
                       ),
                       MessageAppearsOnlyOnce(),
@@ -100,20 +108,24 @@ class _RoquiaState extends State<Roquia> {
                     children: [
                       // صفحه الرقية الشرعية صوت
                       ElevatedButton(
-                        onPressed: () => Get.to(VoiceRoquia()),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => VoiceRoquia()),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white12,
+                          minimumSize: Size(
+                            double.infinity,
+                            65,
+                          ), // الحجم الأدنى للزر
+                        ),
                         child: Text(
                           'قم بالضغط هنا للاستماع لي الرقية الشرعية صوت',
                           style: TextStyle(
                             color: themeProvider.isDarkModeEnabled
-                                ? KColorWhite
+                                ? kColorWhite
                                 : Colors.black,
                             fontSize: 17,
                           ),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          primary: Colors.white12,
-                          minimumSize:
-                              Size(double.infinity, 65), // الحجم الأدنى للزر
                         ),
                       ),
 

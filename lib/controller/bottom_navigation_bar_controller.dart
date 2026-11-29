@@ -1,5 +1,13 @@
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 
-class HomeController extends GetxController {
-  var index = 1.obs; 
+/// Holds the selected tab of the bottom navigation bar.
+class HomeController extends ChangeNotifier {
+  int _index = 1;
+  int get index => _index;
+
+  void select(int value) {
+    if (value == _index) return;
+    _index = value;
+    notifyListeners();
+  }
 }

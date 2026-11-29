@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/shared/dark_provider.dart';
 import 'package:provider/provider.dart';
@@ -15,16 +15,19 @@ class RemembranceComponent extends StatelessWidget {
     this.text2,
   });
 
-  Color colorNumber = Color(0xffF7F7F7);
+  final Color colorNumber = Color(0xffF7F7F7);
 
-  String? textNumber;
-  String? repeatNumber;
-  VoidCallback? copy;
-  VoidCallback? share;
-  String? text2;
+  final String? textNumber;
+  final String? repeatNumber;
+  final VoidCallback? copy;
+  final VoidCallback? share;
+  final String? text2;
 
-  TextStyle textStyleFont =
-      TextStyle(fontFamily: 'Quran', fontSize: 20, fontWeight: FontWeight.w600);
+  final TextStyle textStyleFont = TextStyle(
+    fontFamily: 'Quran',
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+  );
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
@@ -40,7 +43,7 @@ class RemembranceComponent extends StatelessWidget {
       elevation: 2,
       color: Theme.of(context).cardColor,
 
-      // color: KColorWhite,
+      // color: kColorWhite,
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Column(
@@ -52,7 +55,7 @@ class RemembranceComponent extends StatelessWidget {
               children: [
                 Text(
                   textNumber!,
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
                 SizedBox(width: 4),
                 Stack(
@@ -61,6 +64,12 @@ class RemembranceComponent extends StatelessWidget {
                       height: 50,
                       width: 190,
                       child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(25)),
+                          color: themeProvider.isDarkModeEnabled
+                              ? kColorblue
+                              : colorNumber,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -70,18 +79,12 @@ class RemembranceComponent extends StatelessWidget {
                             ),
                             Text(
                               repeatNumber!,
-                              style:
-                                  TextStyle(fontSize: 22, color: KColorAmber),
-                            )
+                              style: TextStyle(
+                                fontSize: 22,
+                                color: kColorAmber,
+                              ),
+                            ),
                           ],
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(25),
-                          ),
-                          color: themeProvider.isDarkModeEnabled
-                              ? KColorblue
-                              : colorNumber,
                         ),
                       ),
                     ),
@@ -90,27 +93,18 @@ class RemembranceComponent extends StatelessWidget {
                 SizedBox(width: 16),
                 IconButton(
                   onPressed: copy,
-                  icon: Icon(
-                    Icons.content_copy,
-                    size: 30,
-                  ),
-                  color: KColorAmber,
+                  icon: Icon(Icons.content_copy, size: 30),
+                  color: kColorAmber,
                 ),
                 SizedBox(width: 25),
                 IconButton(
                   onPressed: share,
-                  icon: Icon(
-                    Icons.share,
-                    size: 30,
-                  ),
-                  color: KColorAmber,
+                  icon: Icon(Icons.share, size: 30),
+                  color: kColorAmber,
                 ),
               ],
             ),
-            Text(
-              text2!,
-              style: textStyleFont,
-            ),
+            Text(text2!, style: textStyleFont),
             SizedBox(height: 10),
           ],
         ),

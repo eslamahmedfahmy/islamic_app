@@ -1,6 +1,6 @@
 // ignore_for_file: file_names, must_be_immutable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/shared/dark_provider.dart';
 import 'package:provider/provider.dart';
@@ -33,24 +33,21 @@ class ContainerVoiceAndText extends StatelessWidget {
             height: 65,
             width: double.infinity,
             decoration: BoxDecoration(
-                border: Border.all(
-                    color: themeProvider.isDarkModeEnabled
-                        ? KColorAmber
-                        : KColorSabha,
-                    width: 2),
-                borderRadius: const BorderRadius.all(Radius.circular(10))),
+              border: Border.all(
+                color: themeProvider.isDarkModeEnabled
+                    ? kColorAmber
+                    : kColorSabha,
+                width: 2,
+              ),
+              borderRadius: const BorderRadius.all(Radius.circular(10)),
+            ),
           ),
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 35),
-            ),
-            Text(
-              text!,
-              style: textStyleFont,
-            )
+            const Padding(padding: EdgeInsets.symmetric(vertical: 35)),
+            Text(text!, style: textStyleFont),
           ],
         ),
       ],

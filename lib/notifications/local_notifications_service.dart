@@ -1,10 +1,11 @@
 import 'dart:math';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:islam_app/notifications/staticVars.dart';
+import 'package:islam_app/notifications/static_vars.dart';
 
 // //  اضافه اشعارات داخل التطبيق
 class NotificationsServices {
-  FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
+  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
   final AndroidInitializationSettings _androidInitializationSettings =
@@ -15,7 +16,9 @@ class NotificationsServices {
       android: _androidInitializationSettings,
     );
 
-    await _flutterLocalNotificationsPlugin.initialize(initializationSettings);
+    await _flutterLocalNotificationsPlugin.initialize(
+      settings: initializationSettings,
+    );
   }
 
   void sendNotification(String title, String body) async {
@@ -23,29 +26,29 @@ class NotificationsServices {
 
     AndroidNotificationDetails androidNotificationDetails =
         AndroidNotificationDetails(
-      '$rndmIndex.0',
-      'تطبيق الإسلام',
-      importance: Importance.max,
-      priority: Priority.high,
-    );
+          '$rndmIndex.0',
+          'تطبيق الإسلام',
+          importance: Importance.max,
+          priority: Priority.high,
+        );
     NotificationDetails notificationDetails = NotificationDetails(
       android: androidNotificationDetails,
     );
     // ده بيبعت اشعار اول ما اضغط عليه يبعت مره واحده فقط
     await _flutterLocalNotificationsPlugin.show(
-      rndmIndex,
-      title,
-      StaticVars().smallDo3a2[rndmIndex],
-      // body,
-      notificationDetails,
+      id: rndmIndex,
+      title: title,
+      body: StaticVars().smallDo3a2[rndmIndex],
+      notificationDetails: notificationDetails,
     );
     //  بيبعت اشعارات كل وقت محداد
     await _flutterLocalNotificationsPlugin.periodicallyShow(
-      rndmIndex,
-      title,
-      StaticVars().smallDo3a2[rndmIndex],
-      RepeatInterval.everyMinute, // تكرار الإشعار كل دقيقة
-      notificationDetails,
+      id: rndmIndex,
+      title: title,
+      body: StaticVars().smallDo3a2[rndmIndex],
+      repeatInterval: RepeatInterval.everyMinute, // تكرار الإشعار كل دقيقة
+      notificationDetails: notificationDetails,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }
 

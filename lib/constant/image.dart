@@ -1,1 +1,1 @@
-const KImageApp = 'assets/images/app_image.png';
+const kImageApp = 'assets/images/app_image.png';

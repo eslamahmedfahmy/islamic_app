@@ -1,6 +1,6 @@
 // ignore_for_file: must_be_immutable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/shared/dark_provider.dart';
 import 'package:provider/provider.dart';
@@ -35,8 +35,11 @@ class CardMorningEveningComponent extends StatelessWidget {
   Color? color;
   Text? textNumberB;
 
-  TextStyle textStyleFont =
-      TextStyle(fontFamily: 'Quran', fontSize: 20, fontWeight: FontWeight.w600);
+  TextStyle textStyleFont = TextStyle(
+    fontFamily: 'Quran',
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+  );
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
@@ -52,7 +55,7 @@ class CardMorningEveningComponent extends StatelessWidget {
           ),
         ),
         elevation: 2,
-        // color: KColorWhite,
+        // color: kColorWhite,
         child: Padding(
           padding: const EdgeInsets.all(4.0),
           child: Column(
@@ -69,28 +72,26 @@ class CardMorningEveningComponent extends StatelessWidget {
                         height: 50,
                         width: 200,
                         child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(25)),
+                            color: themeProvider.isDarkModeEnabled
+                                ? kColorblue
+                                : colorDivider,
+                          ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                // KColorPurpleApp
+                                // kColorPurpleApp
                                 repeatNumber!,
                                 style: TextStyle(
                                   fontSize: 25,
                                   color: themeProvider.isDarkModeEnabled
-                                      ? KColorWhite
-                                      : KColorPurpleApp,
+                                      ? kColorWhite
+                                      : kColorPurpleApp,
                                 ),
                               ),
                             ],
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(25),
-                            ),
-                            color: themeProvider.isDarkModeEnabled
-                                ? KColorblue
-                                : colorDivider,
                           ),
                         ),
                       ),
@@ -99,30 +100,22 @@ class CardMorningEveningComponent extends StatelessWidget {
                   SizedBox(width: 16),
                   IconButton(
                     onPressed: copy,
-                    icon: Icon(
-                      Icons.content_copy,
-                      size: 30,
-                    ),
-                    color: KColorAmber,
+                    icon: Icon(Icons.content_copy, size: 30),
+                    color: kColorAmber,
                   ),
                   SizedBox(width: 25),
                   IconButton(
                     onPressed: share,
-                    icon: Icon(
-                      Icons.share,
-                      size: 30,
-                    ),
-                    color: KColorAmber,
+                    icon: Icon(Icons.share, size: 30),
+                    color: kColorAmber,
                   ),
                 ],
               ),
-              Text(
-                text2!,
-                style: textStyleFont,
-              ),
+              Text(text2!, style: textStyleFont),
               Divider(
-                color:
-                    themeProvider.isDarkModeEnabled ? KColorblue : colorDivider,
+                color: themeProvider.isDarkModeEnabled
+                    ? kColorblue
+                    : colorDivider,
                 thickness: 3,
                 // indent: 60,
                 // endIndent: 60,
@@ -139,9 +132,9 @@ class CardMorningEveningComponent extends StatelessWidget {
                   height: 75,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                      border: Border.all(color: color!, width: 2),
-                      borderRadius:
-                          const BorderRadius.all(Radius.circular(10))),
+                    border: Border.all(color: color!, width: 2),
+                    borderRadius: const BorderRadius.all(Radius.circular(10)),
+                  ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -151,7 +144,7 @@ class CardMorningEveningComponent extends StatelessWidget {
                           SizedBox(width: 12),
                           Center(child: textNumberB),
                         ],
-                      )
+                      ),
                     ],
                   ),
                 ),
