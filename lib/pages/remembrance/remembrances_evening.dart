@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 class RemembrancesEvening extends StatelessWidget {
   const RemembrancesEvening({super.key});
 
-  static const _counts = [
+  static const counts = [
     1,
     3,
     1,
@@ -28,6 +28,7 @@ class RemembrancesEvening extends StatelessWidget {
     1,
     1,
     10,
+    100,
   ];
 
   @override
@@ -35,7 +36,7 @@ class RemembrancesEvening extends StatelessWidget {
     return RemembrancesPage(
       title: 'أذكار المساء',
       items: textRemembrancesEvening,
-      initialCounts: _counts,
+      initialCounts: counts,
       audioStoragePath: 'remembrances/remembrances1.mp3',
       audioFileName: 'remembrances1.mp3',
       downloadingMessage: ' يتم تحميل أذكار المساء صوت',

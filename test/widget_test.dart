@@ -1,6 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islam_app/data/list/lsit_remembrances.dart/list_remembrances_evening.dart';
 import 'package:islam_app/data/list/lsit_remembrances.dart/lsit_remembrances_morning.dart';
+import 'package:islam_app/pages/remembrance/remembrances_evening.dart';
+import 'package:islam_app/pages/sounds/islamic_songs.dart';
+import 'package:islam_app/pages/sounds/stories.dart';
+import 'package:islam_app/pages/sounds/voice_roquia.dart';
 import 'package:islam_app/shared/dark_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -21,6 +25,16 @@ void main() {
         expect(item.repeat, isNotEmpty);
       }
     });
+  });
+
+  test('evening counters cover every item', () {
+    expect(RemembrancesEvening.counts.length, textRemembrancesEvening.length);
+  });
+
+  test('audio lists have one name per file', () {
+    expect(IslamicSongs.paths.length, IslamicSongs.names.length);
+    expect(Stories.paths.length, Stories.names.length);
+    expect(VoiceRoquia.paths.length, VoiceRoquia.names.length);
   });
 
   group('ThemeProvider', () {

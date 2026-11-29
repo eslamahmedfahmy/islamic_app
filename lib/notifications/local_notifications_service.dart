@@ -5,6 +5,10 @@ import 'package:islam_app/notifications/static_vars.dart';
 
 // //  اضافه اشعارات داخل التطبيق
 class NotificationsServices {
+  /// How often the reminder repeats. It was every minute, which is far too
+  /// frequent; once a day is a gentle default.
+  static const RepeatInterval reminderInterval = RepeatInterval.daily;
+
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
@@ -46,7 +50,7 @@ class NotificationsServices {
       id: rndmIndex,
       title: title,
       body: StaticVars().smallDo3a2[rndmIndex],
-      repeatInterval: RepeatInterval.everyMinute, // تكرار الإشعار كل دقيقة
+      repeatInterval: reminderInterval,
       notificationDetails: notificationDetails,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
     );
