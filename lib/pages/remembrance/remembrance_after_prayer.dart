@@ -1,4 +1,4 @@
-import 'package:clipboard/clipboard.dart';
+import 'package:islam_app/shared/clipboard.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/components/remembrance.dart';
 import 'package:islam_app/constant/color.dart';
@@ -32,29 +32,28 @@ class RemembranceAfterPrayer extends StatelessWidget {
                 text2: remembranceAfterPrayer[index].text,
                 repeatNumber: remembranceAfterPrayer[index].repeat,
                 copy: () {
-                  FlutterClipboard.copy(remembranceAfterPrayer[index].text)
-                      .then(
-                        (value) => !context.mounted
-                            ? null
-                            : ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  backgroundColor: kColorGreen,
-                                  content: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        'تم النسخ',
-                                        style: TextStyle(
-                                          fontSize: 19,
-                                          color: kColorBlackIcon,
-                                          fontWeight: FontWeight.w300,
-                                        ),
-                                      ),
-                                    ],
+                  copyToClipboard(remembranceAfterPrayer[index].text).then(
+                    (value) => !context.mounted
+                        ? null
+                        : ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              backgroundColor: kColorGreen,
+                              content: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    'تم النسخ',
+                                    style: TextStyle(
+                                      fontSize: 19,
+                                      color: kColorBlackIcon,
+                                      fontWeight: FontWeight.w300,
+                                    ),
                                   ),
-                                ),
+                                ],
                               ),
-                      );
+                            ),
+                          ),
+                  );
                 },
                 share: () {
                   SharePlus.instance.share(

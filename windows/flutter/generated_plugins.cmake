@@ -4,7 +4,6 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   audioplayers_windows
-  clipboard
   connectivity_plus
   firebase_core
   firebase_remote_config

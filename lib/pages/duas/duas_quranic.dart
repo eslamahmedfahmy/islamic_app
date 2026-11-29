@@ -1,4 +1,4 @@
-import 'package:clipboard/clipboard.dart';
+import 'package:islam_app/shared/clipboard.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/components/remembrance.dart';
 import 'package:islam_app/constant/color.dart';
@@ -32,7 +32,7 @@ class DuasQuranic extends StatelessWidget {
                 text2: duasQuranic[index].text,
                 repeatNumber: duasQuranic[index].repeat,
                 copy: () {
-                  FlutterClipboard.copy(duasQuranic[index].text).then(
+                  copyToClipboard(duasQuranic[index].text).then(
                     (value) => !context.mounted
                         ? null
                         : ScaffoldMessenger.of(context).showSnackBar(

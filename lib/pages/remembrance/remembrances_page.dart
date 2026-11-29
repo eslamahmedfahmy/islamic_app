@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:clipboard/clipboard.dart';
+import 'package:islam_app/shared/clipboard.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:islam_app/components/card_morning_evening.dart';
 import 'package:islam_app/constant/color.dart';
@@ -98,7 +98,7 @@ class _RemembrancesPageState extends State<RemembrancesPage> {
   }
 
   Future<void> _copy(String text) async {
-    await FlutterClipboard.copy(text);
+    await copyToClipboard(text);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

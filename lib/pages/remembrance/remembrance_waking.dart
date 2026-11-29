@@ -1,4 +1,4 @@
-import 'package:clipboard/clipboard.dart';
+import 'package:islam_app/shared/clipboard.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/components/remembrance.dart';
 import 'package:islam_app/constant/color.dart';
@@ -32,7 +32,7 @@ class RemembranceWaking extends StatelessWidget {
                 text2: remembranceWaking[index].text,
                 repeatNumber: remembranceWaking[index].repeat,
                 copy: () {
-                  FlutterClipboard.copy(remembranceWaking[index].text).then(
+                  copyToClipboard(remembranceWaking[index].text).then(
                     (value) => !context.mounted
                         ? null
                         : ScaffoldMessenger.of(context).showSnackBar(

@@ -1,4 +1,4 @@
-import 'package:clipboard/clipboard.dart';
+import 'package:islam_app/shared/clipboard.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/components/alianbia.dart';
 import 'package:islam_app/constant/color.dart';
@@ -33,7 +33,7 @@ class DuasProphets extends StatelessWidget {
                 text3: duasProphets[index].text3,
                 repeatNumber: duasProphets[index].repeat,
                 copy: () {
-                  FlutterClipboard.copy(duasProphets[index].copy).then(
+                  copyToClipboard(duasProphets[index].copy).then(
                     (value) => !context.mounted
                         ? null
                         : ScaffoldMessenger.of(context).showSnackBar(
