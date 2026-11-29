@@ -1,62 +1,77 @@
 import 'package:islam_app/models/image_and_text_model.dart';
 
 //  ايقونات العناصر الموجوده في داخل الصفحه الرئسيه
-const String ImagePath = 'assets/images/items_home';
+const String imagePath = 'assets/images/items_home';
 
 // List<ImageAndTextModel> imageAndTextList = [
-//   ImageAndTextModel(image:  '$ImagePath/أذكار.jpg'),
-//   ImageAndTextModel(image: '$ImagePath/القران الكريم.jpg'),
-//   ImageAndTextModel(image: '$ImagePath/أدعية.jpg'),
-//   ImageAndTextModel(image: '$ImagePath/أذكار.jpg'),
-//   ImageAndTextModel(image: '$ImagePath/أذكار.jpg'),
-//   ImageAndTextModel(image: '$ImagePath/أذكار.jpg'),
-//   ImageAndTextModel(image: '$ImagePath/اصوات.jpg'),
-//   ImageAndTextModel(image: $ImagePath/مواقيت الصلاه.jpg'),
-//   ImageAndTextModel(image: '$ImagePath/احديث نبوية.jpg'),
+//   ImageAndTextModel(image:  '$imagePath/أذكار.jpg'),
+//   ImageAndTextModel(image: '$imagePath/القران الكريم.jpg'),
+//   ImageAndTextModel(image: '$imagePath/أدعية.jpg'),
+//   ImageAndTextModel(image: '$imagePath/أذكار.jpg'),
+//   ImageAndTextModel(image: '$imagePath/أذكار.jpg'),
+//   ImageAndTextModel(image: '$imagePath/أذكار.jpg'),
+//   ImageAndTextModel(image: '$imagePath/اصوات.jpg'),
+//   ImageAndTextModel(image: $imagePath/مواقيت الصلاه.jpg'),
+//   ImageAndTextModel(image: '$imagePath/احديث نبوية.jpg'),
 // ];
 
-const ImageAndTextModel remembrance =
-    ImageAndTextModel(image: '$ImagePath/أذكار.jpg');
+const ImageAndTextModel remembrance = ImageAndTextModel(
+  image: '$imagePath/أذكار.jpg',
+);
 
-const ImageAndTextModel quran =
-    ImageAndTextModel(image: '$ImagePath/القران الكريم.jpg');
+const ImageAndTextModel quran = ImageAndTextModel(
+  image: '$imagePath/القران الكريم.jpg',
+);
 
-const ImageAndTextModel adeia =
-    ImageAndTextModel(image: '$ImagePath/أدعية.jpg');
+const ImageAndTextModel adeia = ImageAndTextModel(
+  image: '$imagePath/أدعية.jpg',
+);
 
-const ImageAndTextModel islamicSongs =
-    ImageAndTextModel(image: '$ImagePath/أذكار.jpg');
+const ImageAndTextModel islamicSongs = ImageAndTextModel(
+  image: '$imagePath/أذكار.jpg',
+);
 
-const ImageAndTextModel stories =
-    ImageAndTextModel(image: '$ImagePath/أذكار.jpg');
+const ImageAndTextModel stories = ImageAndTextModel(
+  image: '$imagePath/أذكار.jpg',
+);
 
-const ImageAndTextModel sabha =
-    ImageAndTextModel(image: '$ImagePath/أذكار.jpg');
+const ImageAndTextModel sabha = ImageAndTextModel(
+  image: '$imagePath/أذكار.jpg',
+);
 
-const ImageAndTextModel quranHoly =
-    ImageAndTextModel(image: '$ImagePath/أذكار.jpg');
+const ImageAndTextModel quranHoly = ImageAndTextModel(
+  image: '$imagePath/أذكار.jpg',
+);
 
-const ImageAndTextModel votes =
-    ImageAndTextModel(image: '$ImagePath/اصوات.jpg');
+const ImageAndTextModel votes = ImageAndTextModel(
+  image: '$imagePath/اصوات.jpg',
+);
 
-const ImageAndTextModel prayerTimings =
-    ImageAndTextModel(image: '$ImagePath/مواقيت الصلاه.jpg');
+const ImageAndTextModel prayerTimings = ImageAndTextModel(
+  image: '$imagePath/مواقيت الصلاه.jpg',
+);
 
-const ImageAndTextModel propheticConversations =
-    ImageAndTextModel(image: '$ImagePath/احديث نبوية.jpg');
+const ImageAndTextModel propheticConversations = ImageAndTextModel(
+  image: '$imagePath/احديث نبوية.jpg',
+);
 
 // dark
-const ImageAndTextModel quranDatk =
-    ImageAndTextModel(image: '$ImagePath/القران الكريم مظلم.PNG');
+const ImageAndTextModel quranDatk = ImageAndTextModel(
+  image: '$imagePath/القران الكريم مظلم.PNG',
+);
 
-const ImageAndTextModel votesDark =
-    ImageAndTextModel(image: '$ImagePath/اصوات مظلم.jpg');
+const ImageAndTextModel votesDark = ImageAndTextModel(
+  image: '$imagePath/اصوات مظلم.jpg',
+);
 
-const ImageAndTextModel remembranceDark =
-    ImageAndTextModel(image: '$ImagePath/اذكار مظلم.PNG');
+const ImageAndTextModel remembranceDark = ImageAndTextModel(
+  image: '$imagePath/اذكار مظلم.PNG',
+);
 
-const ImageAndTextModel duasDark =
-    ImageAndTextModel(image: '$ImagePath/ادعية مظلم.PNG');
+const ImageAndTextModel duasDark = ImageAndTextModel(
+  image: '$imagePath/ادعية مظلم.PNG',
+);
 
-const ImageAndTextModel nabawiaDark =
-    ImageAndTextModel(image: '$ImagePath/احديث نبوية مظلم.jpg');
+const ImageAndTextModel nabawiaDark = ImageAndTextModel(
+  image: '$imagePath/احديث نبوية مظلم.jpg',
+);

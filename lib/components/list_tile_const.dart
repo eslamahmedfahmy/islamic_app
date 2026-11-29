@@ -1,11 +1,10 @@
 // ignore_for_file: must_be_immutable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 
 class ListTileConst extends StatelessWidget {
-  ListTileConst({Key? key, this.text, this.onTap, this.color, this.icon})
-      : super(key: key);
+  ListTileConst({super.key, this.text, this.onTap, this.color, this.icon});
 
   Icon? icon;
   String? text;
@@ -16,7 +15,7 @@ class ListTileConst extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: ListTile(
-        textColor: KColorDarkGreen,
+        textColor: kColorDarkGreen,
         leading: icon,
         title: Text(text!),
         onTap: onTap,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/navigator/routes_constant.dart';
 import 'package:islam_app/shared/dark_provider.dart';
@@ -6,9 +6,9 @@ import 'package:islam_app/shared/message_appears_only_once.dart';
 import 'package:provider/provider.dart';
 
 class SoundsGroup extends StatelessWidget {
-  SoundsGroup({super.key});
-  final String PathImage = 'assets/images/remembrance_cover';
-//  دي صفحه تجميعه الاصوات
+  const SoundsGroup({super.key});
+  final String pathImage = 'assets/images/remembrance_cover';
+  //  دي صفحه تجميعه الاصوات
 
   @override
   Widget build(BuildContext context) {
@@ -20,19 +20,13 @@ class SoundsGroup extends StatelessWidget {
         elevation: 0,
         title: Text(
           'الأصوات',
-          style: TextStyle(
-            color: KColorPurpleApp,
-            fontFamily: 'Cairo',
-          ),
+          style: TextStyle(color: kColorPurpleApp, fontFamily: 'Cairo'),
         ),
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
           },
-          icon: Icon(
-            Icons.arrow_back,
-            size: 35,
-          ),
+          icon: Icon(Icons.arrow_back, size: 35),
         ),
       ),
       body: Padding(
@@ -45,9 +39,11 @@ class SoundsGroup extends StatelessWidget {
                 children: [
                   //  صوره اناشيد اسلاميه
                   Image(
-                    image: AssetImage(themeProvider.isDarkModeEnabled
-                        ? '$PathImage/1 مظلم.jpg'
-                        : '$PathImage/2.png'),
+                    image: AssetImage(
+                      themeProvider.isDarkModeEnabled
+                          ? '$pathImage/1 مظلم.jpg'
+                          : '$pathImage/2.png',
+                    ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -73,9 +69,11 @@ class SoundsGroup extends StatelessWidget {
                 children: [
                   //  صوره قصص الصحابة
                   Image(
-                    image: AssetImage(themeProvider.isDarkModeEnabled
-                        ? '$PathImage/2 مظلم.jpg'
-                        : '$PathImage/1.png'),
+                    image: AssetImage(
+                      themeProvider.isDarkModeEnabled
+                          ? '$pathImage/2 مظلم.jpg'
+                          : '$pathImage/1.png',
+                    ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -94,7 +92,7 @@ class SoundsGroup extends StatelessWidget {
                 ],
               ),
             ),
-          
+
             MessageAppearsOnlyOnce(),
           ],
         ),
@@ -108,22 +106,20 @@ class Sounds extends PageRouteBuilder {
   final Widget page;
 
   Sounds(this.page)
-      : super(
-          pageBuilder: (context, animation, anotherAnimation) => page,
-          transitionDuration: Duration(milliseconds: 500),
-          reverseTransitionDuration: Duration(milliseconds: 200),
-          transitionsBuilder: (context, animation, anotherAnimation, child) {
-            animation = CurvedAnimation(
-                curve: Curves.fastLinearToSlowEaseIn,
-                parent: animation,
-                reverseCurve: Curves.fastOutSlowIn);
-            return Align(
-              alignment: Alignment.bottomCenter,
-              child: SizeTransition(
-                sizeFactor: animation,
-                child: page,
-              ),
-            );
-          },
-        );
+    : super(
+        pageBuilder: (context, animation, anotherAnimation) => page,
+        transitionDuration: Duration(milliseconds: 500),
+        reverseTransitionDuration: Duration(milliseconds: 200),
+        transitionsBuilder: (context, animation, anotherAnimation, child) {
+          animation = CurvedAnimation(
+            curve: Curves.fastLinearToSlowEaseIn,
+            parent: animation,
+            reverseCurve: Curves.fastOutSlowIn,
+          );
+          return Align(
+            alignment: Alignment.bottomCenter,
+            child: SizeTransition(sizeFactor: animation, child: page),
+          );
+        },
+      );
 }

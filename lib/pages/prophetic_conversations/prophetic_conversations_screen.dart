@@ -1,15 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 
 class PropheticConversationsScreen extends StatelessWidget {
-  String name;
-  String saying;
-  String sayingNabiun;
-  String narratorHadith;
-//  دي الصفحه الي بتظهر بعد ما اضغط علي اسم الحديث
+  final String name;
+  final String saying;
+  final String sayingNabiun;
+  final String narratorHadith;
+  //  دي الصفحه الي بتظهر بعد ما اضغط علي اسم الحديث
 
-  PropheticConversationsScreen(
-      this.name, this.saying, this.sayingNabiun, this.narratorHadith);
+  const PropheticConversationsScreen(
+    this.name,
+    this.saying,
+    this.sayingNabiun,
+    this.narratorHadith, {
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +29,10 @@ class PropheticConversationsScreen extends StatelessWidget {
         title: Text(
           name,
           style: TextStyle(
-              color: KColorPurpleApp, fontFamily: 'Quran', fontSize: 25),
+            color: kColorPurpleApp,
+            fontFamily: 'Quran',
+            fontSize: 25,
+          ),
         ),
       ),
       body: ListView(

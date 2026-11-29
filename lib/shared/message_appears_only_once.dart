@@ -1,12 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/shared/dark_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MessageAppearsOnlyOnce extends StatefulWidget {
+  const MessageAppearsOnlyOnce({super.key});
+
   @override
-  _MessageAppearsOnlyOnceState createState() => _MessageAppearsOnlyOnceState();
+  State<MessageAppearsOnlyOnce> createState() => _MessageAppearsOnlyOnceState();
 }
 
 //  صفحه تظهر رساله للمستخدم مره واحده فقط اول ما يضغط علي علامه الغلط الرساله معدتشي هتظهر تاني غير ما يمسح التطبيق ويننزله من الاول
@@ -41,15 +43,12 @@ class _MessageAppearsOnlyOnceState extends State<MessageAppearsOnlyOnce> {
               padding: const EdgeInsets.all(16.0),
               child: Card(
                 color: themeProvider.isDarkModeEnabled
-                    ? KColorblue
+                    ? kColorblue
                     : Color(0xffEDEDED),
                 child: ListTile(
                   title: Text(
                     'تنبيه',
-                    style: TextStyle(
-                      color: Colors.red,
-                      fontSize: 17,
-                    ),
+                    style: TextStyle(color: Colors.red, fontSize: 17),
                   ),
                   subtitle: Text(
                     'يرجى العلم أن أي صوت داخل التطبيق يعمل المرة الأولى فقط  بالاتصال بالإنترنت، وفي المرة التالية لا يحتاج الاتصال بالإنترنت، يرجى الانتظار عند تشغيل الصوت ليتم التحميل لأول مرة فقط ',

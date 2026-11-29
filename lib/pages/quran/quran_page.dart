@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/pages/menu_app_bar/menu.dart';
@@ -7,24 +7,25 @@ import 'package:islam_app/shared/dark_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:quran/quran.dart';
 
-
 class QuranPage extends StatefulWidget {
-// الصفحه الرائسيه للقران الكريم الي بتظهر اسماء السور
+  const QuranPage({super.key});
+
+  // الصفحه الرائسيه للقران الكريم الي بتظهر اسماء السور
   @override
-  _QuranPageState createState() => _QuranPageState();
+  State<QuranPage> createState() => _QuranPageState();
 }
 
 class _QuranPageState extends State<QuranPage> {
   // دي خاصه بشريط التنقل الي بيكون موجود في الهاتف تحت خالص الي هيا الازرار التنقل
-// بيستخدم علشان يشوف حاله التطبيق ايه مظلم ام نهار
-  ValueNotifier<Brightness> _brightness = ValueNotifier(Brightness.light);
-// الوضع النهار
+  // بيستخدم علشان يشوف حاله التطبيق ايه مظلم ام نهار
+  final ValueNotifier<Brightness> _brightness = ValueNotifier(Brightness.light);
+  // الوضع النهار
   static const SystemUiOverlayStyle dayOverlayStyle = SystemUiOverlayStyle(
     systemNavigationBarDividerColor: Color(0xfff7f7f7),
     systemNavigationBarColor: Color(0xfff7f7f7),
     systemNavigationBarIconBrightness: Brightness.dark,
   );
-//  الوضع الليلي
+  //  الوضع الليلي
   static const SystemUiOverlayStyle nightOverlayStyle = SystemUiOverlayStyle(
     systemNavigationBarDividerColor: Color(0xff081D57),
     systemNavigationBarColor: Color(0xff081D57),
@@ -59,19 +60,13 @@ class _QuranPageState extends State<QuranPage> {
         elevation: 0,
         title: Text(
           "القرآن الكريم",
-          style: TextStyle(
-            color: KColorPurpleApp,
-            fontFamily: 'Cairo',
-          ),
+          style: TextStyle(color: kColorPurpleApp, fontFamily: 'Cairo'),
         ),
         leading: IconButton(
           onPressed: () {
             Navigator.push(context, SlideTransitionMenu(Menu()));
           },
-          icon: Icon(
-            Icons.menu,
-            size: 27,
-          ),
+          icon: Icon(Icons.menu, size: 27),
         ),
         actions: [
           IconButton(
@@ -82,9 +77,10 @@ class _QuranPageState extends State<QuranPage> {
               setState(() {
                 themeProvider.toggleTheme();
                 SystemChrome.setSystemUIOverlayStyle(
-                    themeProvider.isDarkModeEnabled
-                        ? nightOverlayStyle
-                        : dayOverlayStyle);
+                  themeProvider.isDarkModeEnabled
+                      ? nightOverlayStyle
+                      : dayOverlayStyle,
+                );
               });
             },
           ),
@@ -114,7 +110,7 @@ class _QuranPageState extends State<QuranPage> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: themeProvider.isDarkModeEnabled
-                            ? KColorPurpleApp
+                            ? kColorPurpleApp
                             : Colors.green,
                       ),
                       child: Center(

@@ -2,7 +2,5 @@
 class RoquiaModel {
   final String text;
 
-  const RoquiaModel({
-    required this.text,
-  });
+  const RoquiaModel({required this.text});
 }

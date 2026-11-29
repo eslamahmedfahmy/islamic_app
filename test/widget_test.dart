@@ -1,30 +1,58 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:islam_app/main.dart';
+import 'package:islam_app/data/list/lsit_remembrances.dart/list_remembrances_evening.dart';
+import 'package:islam_app/data/list/lsit_remembrances.dart/lsit_remembrances_morning.dart';
+import 'package:islam_app/pages/remembrance/remembrances_evening.dart';
+import 'package:islam_app/pages/sounds/islamic_songs.dart';
+import 'package:islam_app/pages/sounds/stories.dart';
+import 'package:islam_app/pages/sounds/voice_roquia.dart';
+import 'package:islam_app/shared/dark_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('adhkar data', () {
+    test('morning list is not empty and every item has text', () {
+      expect(textRemembrancesMorning.length, 23);
+      for (final item in textRemembrancesMorning) {
+        expect(item.text2, isNotEmpty);
+        expect(item.repeat, isNotEmpty);
+      }
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('evening list is not empty and every item has text', () {
+      expect(textRemembrancesEvening.length, 22);
+      for (final item in textRemembrancesEvening) {
+        expect(item.text2, isNotEmpty);
+        expect(item.repeat, isNotEmpty);
+      }
+    });
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('evening counters cover every item', () {
+    expect(RemembrancesEvening.counts.length, textRemembrancesEvening.length);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('audio lists have one name per file', () {
+    expect(IslamicSongs.paths.length, IslamicSongs.names.length);
+    expect(Stories.paths.length, Stories.names.length);
+    expect(VoiceRoquia.paths.length, VoiceRoquia.names.length);
+  });
+
+  group('ThemeProvider', () {
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    test('starts light and toggles', () async {
+      final provider = ThemeProvider();
+      await Future<void>.delayed(Duration.zero);
+      expect(provider.isDarkModeEnabled, isFalse);
+      provider.toggleTheme();
+      expect(provider.isDarkModeEnabled, isTrue);
+    });
+
+    test('restores the saved dark mode', () async {
+      SharedPreferences.setMockInitialValues({'isDarkModeEnabled': true});
+      final provider = ThemeProvider();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(provider.isDarkModeEnabled, isTrue);
+    });
   });
 }

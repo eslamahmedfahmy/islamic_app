@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/shared/dark_provider.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +16,7 @@ class _SabhaState extends State<Sabha> {
   int numbers = 0;
   int totalNumbers = 0;
 
-  saveDataPrefs() async {
+  Future<void> saveDataPrefs() async {
     SharedPreferences sp = await SharedPreferences.getInstance();
     setState(() {
       numbers++;
@@ -26,7 +26,7 @@ class _SabhaState extends State<Sabha> {
     });
   }
 
-  getDataPrefs() async {
+  Future<void> getDataPrefs() async {
     SharedPreferences sp = await SharedPreferences.getInstance();
 
     setState(() {
@@ -56,10 +56,7 @@ class _SabhaState extends State<Sabha> {
         // centerTitle: true,
         title: Text(
           'سبحة',
-          style: TextStyle(
-            color: KColorPurpleApp,
-            fontFamily: 'Cairo',
-          ),
+          style: TextStyle(color: kColorPurpleApp, fontFamily: 'Cairo'),
         ),
         leading: IconButton(
           onPressed: () {
@@ -68,7 +65,7 @@ class _SabhaState extends State<Sabha> {
           icon: Icon(
             Icons.arrow_back,
             size: 35,
-            // color: KColorBlack,
+            // color: kColorBlack,
           ),
         ),
       ),
@@ -83,18 +80,21 @@ class _SabhaState extends State<Sabha> {
                   width: double.infinity,
                   decoration: BoxDecoration(
                     border: Border.all(
-                        color: themeProvider.isDarkModeEnabled
-                            ? KColorAmber
-                            : KColorSabha,
-                        width: 2),
+                      color: themeProvider.isDarkModeEnabled
+                          ? kColorAmber
+                          : kColorSabha,
+                      width: 2,
+                    ),
                     borderRadius: const BorderRadius.all(Radius.circular(10)),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.grey.withOpacity(0.3),
+                        color: Colors.grey.withValues(alpha: 0.3),
                         spreadRadius: 2,
                         blurRadius: 3,
-                        offset:
-                            const Offset(0, 2), // changes position of shadow
+                        offset: const Offset(
+                          0,
+                          2,
+                        ), // changes position of shadow
                       ),
                     ],
                   ),
@@ -106,8 +106,8 @@ class _SabhaState extends State<Sabha> {
                         fontWeight: FontWeight.w500,
                         fontSize: 50,
                         color: themeProvider.isDarkModeEnabled
-                            ? KColorAmber
-                            : KColorSabha,
+                            ? kColorAmber
+                            : kColorSabha,
                       ),
                     ),
                   ),
@@ -115,16 +115,13 @@ class _SabhaState extends State<Sabha> {
               ),
               Column(
                 children: [
-                  const SizedBox(
-                    height: 110,
-                    width: 70,
-                  ),
+                  const SizedBox(height: 110, width: 70),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      primary: themeProvider.isDarkModeEnabled
-                          ? KColorblue
-                          : KColorSabha,
-                      onPrimary: Colors.white,
+                      backgroundColor: themeProvider.isDarkModeEnabled
+                          ? kColorblue
+                          : kColorSabha,
+                      foregroundColor: Colors.white,
                       shape: CircleBorder(),
                       padding: EdgeInsets.all(18),
                     ),
@@ -151,18 +148,14 @@ class _SabhaState extends State<Sabha> {
                       width: 300.0,
                       child: FloatingActionButton(
                         backgroundColor: themeProvider.isDarkModeEnabled
-                            ? KColorblue
-                            : KColorSabha,
+                            ? kColorblue
+                            : kColorSabha,
                         heroTag: "btn2",
                         onPressed: () async {
                           await saveDataPrefs();
                         },
                         mini: false,
-                        child: Icon(
-                          Icons.add,
-                          size: 50.0,
-                          color: Colors.white,
-                        ),
+                        child: Icon(Icons.add, size: 50.0, color: Colors.white),
                       ),
                     ),
                   ],
@@ -179,56 +172,56 @@ class _SabhaState extends State<Sabha> {
                 FloatingActionButton(
                   onPressed: () {
                     showDialog(
-                        context: context,
-                        builder: (context) {
-                          return AlertDialog(
-                            actions: [
-                              TextButton(
-                                  onPressed: () {
-                                    Navigator.of(context).pop();
-                                  },
-                                  child: const Text(
-                                    'إلغاء',
-                                    style: TextStyle(color: Colors.red),
-                                  )),
-                              TextButton(
-                                  onPressed: () {
-                                    clearSharedPrefs('totalNumbers');
-                                    setState(() {
-                                      totalNumbers = 0;
-                                      Navigator.pop(context);
-                                    });
-                                  },
-                                  child: const Text(
-                                    'تأكيد',
-                                    style: TextStyle(color: Colors.red),
-                                  )),
-                            ],
-                            title: Row(
-                              children: const [
-                                Icon(
-                                  Icons.warning,
-                                  color: Color.fromARGB(255, 165, 159, 159),
-                                  size: 35,
-                                ),
-                                Text("تصفير العداد الإجمالي"),
-                              ],
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text(
+                                'إلغاء',
+                                style: TextStyle(color: Colors.red),
+                              ),
                             ),
-                            content: const Text("سوف يتم تصفير العداد"),
-                          );
-                        });
+                            TextButton(
+                              onPressed: () {
+                                clearSharedPrefs('totalNumbers');
+                                setState(() {
+                                  totalNumbers = 0;
+                                  Navigator.pop(context);
+                                });
+                              },
+                              child: const Text(
+                                'تأكيد',
+                                style: TextStyle(color: Colors.red),
+                              ),
+                            ),
+                          ],
+                          title: Row(
+                            children: const [
+                              Icon(
+                                Icons.warning,
+                                color: Color.fromARGB(255, 165, 159, 159),
+                                size: 35,
+                              ),
+                              Text("تصفير العداد الإجمالي"),
+                            ],
+                          ),
+                          content: const Text("سوف يتم تصفير العداد"),
+                        );
+                      },
+                    );
                   },
                   backgroundColor: themeProvider.isDarkModeEnabled
-                      ? KColorblue
-                      : KColorSabha,
+                      ? kColorblue
+                      : kColorSabha,
+                  mini: true,
                   child: const Text(
                     '0',
-                    style: TextStyle(
-                      fontSize: 21,
-                      color: Colors.white,
-                    ),
+                    style: TextStyle(fontSize: 21, color: Colors.white),
                   ),
-                  mini: true,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -236,8 +229,8 @@ class _SabhaState extends State<Sabha> {
                     decoration: BoxDecoration(
                       border: Border.all(
                         color: themeProvider.isDarkModeEnabled
-                            ? KColorAmber
-                            : KColorSabha,
+                            ? kColorAmber
+                            : kColorSabha,
                         width: 2,
                       ),
                       borderRadius: const BorderRadius.all(Radius.circular(10)),
@@ -250,8 +243,8 @@ class _SabhaState extends State<Sabha> {
                           fontSize: 20,
                           fontWeight: FontWeight.w500,
                           color: themeProvider.isDarkModeEnabled
-                              ? KColorAmber
-                              : KColorSabha,
+                              ? kColorAmber
+                              : kColorSabha,
                         ),
                       ),
                     ),
@@ -259,7 +252,7 @@ class _SabhaState extends State<Sabha> {
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );

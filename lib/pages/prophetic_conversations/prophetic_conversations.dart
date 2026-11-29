@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'dart:convert';
+
 import 'package:islam_app/constant/color.dart';
 import 'package:islam_app/pages/prophetic_conversations/prophetic_conversations_screen.dart';
 
@@ -8,8 +10,8 @@ import 'package:islam_app/pages/prophetic_conversations/prophetic_conversations_
 class PropheticConversations extends StatelessWidget {
   PropheticConversations({super.key});
 
-//  دي الصفحه الرئسيه بتظهر فيه اسماء الاحديث قبل الضغط عليه
-  Divider divider = Divider(color: KColorBlack);
+  //  دي الصفحه الرئسيه بتظهر فيه اسماء الاحديث قبل الضغط عليه
+  final Divider divider = Divider(color: kColorBlack);
 
   @override
   Widget build(BuildContext context) {
@@ -18,19 +20,13 @@ class PropheticConversations extends StatelessWidget {
         elevation: 0,
         title: Text(
           'الأربعين النووية',
-          style: TextStyle(
-            color: KColorPurpleApp,
-            fontFamily: 'Cairo',
-          ),
+          style: TextStyle(color: kColorPurpleApp, fontFamily: 'Cairo'),
         ),
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
           },
-          icon: Icon(
-            Icons.arrow_back,
-            size: 35,
-          ),
+          icon: Icon(Icons.arrow_back, size: 35),
         ),
       ),
       body: FutureBuilder(
@@ -39,9 +35,7 @@ class PropheticConversations extends StatelessWidget {
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             // في حاله الايرور
-            return Center(
-              child: Text('هناك خطأ ما'),
-            );
+            return Center(child: Text('هناك خطأ ما'));
           }
           if (snapshot.hasData) {
             // في حاله وجود بيانات
@@ -51,12 +45,12 @@ class PropheticConversations extends StatelessWidget {
               itemBuilder: (context, index) {
                 return ListTile(
                   leading: CircleAvatar(
+                    backgroundColor: kColorPurpleApp,
+                    foregroundColor: Colors.white,
                     child: Text(
                       showData[index]["id"].toString(),
                       style: TextStyle(fontSize: 18),
                     ),
-                    backgroundColor: KColorPurpleApp,
-                    foregroundColor: Colors.white,
                   ),
                   title: Text(
                     showData[index]["name"],
@@ -86,9 +80,7 @@ class PropheticConversations extends StatelessWidget {
             );
           } else {
             //  في حاله تحميل البيانات
-            return Center(
-              child: CircularProgressIndicator(),
-            );
+            return Center(child: CircularProgressIndicator());
           }
         },
       ),
