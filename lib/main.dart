@@ -125,7 +125,9 @@ class MyApp extends StatelessWidget {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: const [
-            Locale('ar', 'AE'), //  Arabic, no country code
+            // Must match the locale above, or Flutter asserts in debug and
+            // falls back to English number and date formatting.
+            Locale('ar', 'EG'),
           ],
           debugShowCheckedModeBanner: false,
           // initialRoute: AppRoute.onBoarding,
